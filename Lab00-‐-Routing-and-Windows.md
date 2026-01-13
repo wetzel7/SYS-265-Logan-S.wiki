@@ -28,3 +28,12 @@ Do not enable IPv6.
 ```
 
 We will complete our configuration using the web interface from our Windows 10 system (wks01)
+
+wks01 Setup (webconfiguration):
+1. Give wks01 the following network adapter traits:
+```
+ip: 10.0.5.100
+netmask: 255.255.255.0
+gateway/dns: 10.0.5.2
+```
+2. 
