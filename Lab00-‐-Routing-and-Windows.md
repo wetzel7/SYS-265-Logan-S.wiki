@@ -36,4 +36,11 @@ ip: 10.0.5.100
 netmask: 255.255.255.0
 gateway/dns: 10.0.5.2
 ```
-2. 
+2. Follow the FW wizard (http://10.0.5.2) and make the following changes:
+```
+hostname:fw01-yourfirstname
+Domain: yourfirstname.local
+Primary DNS Server 8.8.8.8
+Uncheck block RFC1918 Private Networks (Step 4)
+If you change the password, take steps to remember it
+```
