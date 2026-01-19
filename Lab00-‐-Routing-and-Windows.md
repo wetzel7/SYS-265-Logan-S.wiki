@@ -44,3 +44,16 @@ Primary DNS Server 8.8.8.8
 Uncheck block RFC1918 Private Networks (Step 4)
 If you change the password, take steps to remember it
 ```
+ad01 Setup (server core)
+1. Change admin password upon being prompted to do so for first sign in
+2. Use sconfig to configure the following
+```
+Network Settings
+	IP:  10.0.5.5
+	Netmask: 255.255.255.0
+	Gateway: 10.0.5.2
+	Preferred DNS: 10.0.5.2
+Computer Name:  ad01-yourname
+Manual Windows Update
+
+```
