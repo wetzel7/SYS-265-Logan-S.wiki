@@ -29,6 +29,8 @@ Do not enable IPv6.
 
 We will complete our configuration using the web interface from our Windows 10 system (wks01)
 
+***
+
 wks01 Setup (webconfiguration):
 1. Give wks01 the following network adapter traits:
 ```
@@ -44,6 +46,10 @@ Primary DNS Server 8.8.8.8
 Uncheck block RFC1918 Private Networks (Step 4)
 If you change the password, take steps to remember it
 ```
+3. Set up a local administrator account
+
+***
+
 ad01 Setup (server core)
 1. Change admin password upon being prompted to do so for first sign in
 2. Use sconfig to configure the following
@@ -55,5 +61,55 @@ Network Settings
 	Preferred DNS: 10.0.5.2
 Computer Name:  ad01-yourname
 Manual Windows Update
-
 ```
+3. Using command line, invoke powershell to install AD and create a new forest
+```
+Installing AD:
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+
+Install a Forest:
+Install-ADDSForest -DomainName logan.local
+(Read through the install prompts, and it will take some moments & of course an auto reboot.)
+
+Once rebooted, exit to cli and whoami to confirm you are the domain administrator, not the local admin
+```
+
+Mgmt01 Setup (Server 2019 GUI)
+1. Using Sconfig, configure the following
+```
+make updates manual
+MGMT01 should have the IP address of 10.0.5.10
+gateway of 10.0.5.2
+DNS should be set to the IP of the new DNS server (10.0.5.5)
+Hostname should be mgmt01-firstname
+
+Once above done, join it to your domain
+
+Again, Post reboot ensure you are using the domain administrator account
+```
+2. On Mgmt01, install the following, and add ad01 to the list of managed servers
+
+<img width="249" height="157" alt="image" src="https://github.com/user-attachments/assets/5e9e0e01-b227-49f3-837b-06b637209591" />
+
+
+Domain users
+
+Using Active Directory Users and Computers, create the following domain named users:
+```
+first.lastname (domain named user)
+first.lastname-adm (domain named admin)
+```
+Add your -adm account to the Domain Admins group
+
+DNS
+
+Ensure DNS tools are installed on the management box, then proceed
+```
+Create a reverse zone lookup for 10.0.5
+Create an A record and PTR record for fw01-logan
+Create PTR records for mgmt01 and ad01
+```
+
+Join wks01 to the domain
+
+Deliverables!
