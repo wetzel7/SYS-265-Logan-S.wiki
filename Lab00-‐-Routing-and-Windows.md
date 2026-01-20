@@ -113,3 +113,5 @@ Create PTR records for mgmt01 and ad01
 Join wks01 to the domain
 
 Deliverables!
+
+Windows Server Core:
