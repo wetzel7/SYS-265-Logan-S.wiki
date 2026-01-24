@@ -9,3 +9,6 @@ Go to the web GUI dashboard, and under Services locate SNMP and enable the Daemo
 <img width="704" height="455" alt="image" src="https://github.com/user-attachments/assets/6ead49a5-adf6-4158-9590-e320319dfe58" />
 
 <img width="666" height="440" alt="image" src="https://github.com/user-attachments/assets/77be4650-08fd-4183-a01a-cb4539638e47" />
+
+To restart the service, there is a large red restart arrow to the top of the Web GUI page that will do the job.
+
