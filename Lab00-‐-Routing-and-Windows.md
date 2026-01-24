@@ -115,3 +115,13 @@ Join wks01 to the domain
 Deliverables!
 
 Windows Server Core:
+
+The Server Core option is a minimal installation option that's available when you deploy the Standard or Datacenter edition of Windows Server. Server Core includes most but not all server roles. Server Core has a smaller disk footprint, and therefore a smaller attack surface due to a smaller code base.
+
+Containerization:
+
+Containerization is the packaging of software code with just the operating system (OS) libraries and dependencies required to run the code to create a single lightweight executable—called a [container](https://www.ibm.com/topics/containers)—that runs consistently on any infrastructure.
+
+Powershell:
+
+PowerShell is a shell program developed by Microsoft for task automation and configuration management. As is typical for a shell, it provides a command-line interpreter for interactive use and a script interpreter for automation via a language defined for it.
