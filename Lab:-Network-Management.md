@@ -66,11 +66,16 @@ to remove root access via SSH, see [here](https://github.com/wetzel7/SYS-255-Log
 
 ***
 
-### SNMP service properties
+### SNMP service on ad01
 
-1. Adjust the SNMP service properties on AD01 to add the SYS265 community string and limit queries to those from nmon01. (shown below)
+When attempting to remote computer management for remote ad01 server due to firewall, invoke a powershell session with ad01 from mgmt01 and change the firewall rules 
 
-<img width="357" height="429" alt="image" src="https://github.com/user-attachments/assets/4075c16e-628b-48f2-9ff6-61c2494c3fa7" />
+1. invoke powershell session from mgmt to ad01 using Enter-PSSession
 
+2. Use Set-NetFirewall
 
-2. restart the service using the computer management more options right click on the service
+3. Adjust the SNMP service properties on AD01 to add the SYS265 community string and limit queries to those from nmon01. (shown below)
+
+<img width="356" height="432" alt="image" src="https://github.com/user-attachments/assets/cdbc32ad-bbdd-4640-8012-c29605a3d632" />
+
+ 4. restart the service using the computer management more options right click on the service
