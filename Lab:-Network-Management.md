@@ -79,3 +79,11 @@ When attempting to remote computer management for remote ad01 server due to fire
 <img width="356" height="432" alt="image" src="https://github.com/user-attachments/assets/cdbc32ad-bbdd-4640-8012-c29605a3d632" />
 
  4. restart the service using the computer management more options right click on the service
+
+### Further Research
+
+#### Community Strings:
+
+#### TCP Dump
+
+#### SnmpWalk
