@@ -382,6 +382,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now loki
 sudo systemctl status loki
 ```
+<img width="1162" height="424" alt="image" src="https://github.com/user-attachments/assets/4703071b-2d88-43fa-9416-c4b3c3ac9c44" />
 
 Configure firewall for Loki (port 3100):
 
@@ -390,7 +391,7 @@ sudo firewall-cmd --add-port=3100/tcp --permanent
 sudo firewall-cmd --reload
 ```
 
-## 1.8 Install and Configure Alloy on nmon01
+## 1.8 Install and Configure Alloy on nmon01 (skip for now, doesnt work)
 
 **Installing alloy and plugins**
 
@@ -568,7 +569,9 @@ Open PowerShell as Administrator
 Run the following to install Chocolatey:
 
 ```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+Set-ExecutionPolicy Bypass -Scope Process -Force;
+[System.Net.ServicePointManager]::SecurityProtocol = 
+[System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 ```
 
 Run refreshenv to reload environment variables
@@ -651,6 +654,7 @@ url = "http://10.0.5.11:3100/loki/api/v1/push"
 }
 }
 ```
+<img width="472" height="249" alt="image" src="https://github.com/user-attachments/assets/981b8ab4-429a-4807-be2d-f90ef9051243" />
 
 Test the configuration manually (Ctrl+C to stop after verifying it works):
 
