@@ -266,11 +266,14 @@ sslverify=1
 sslcacert=/etc/pki/tls/certs/ca-bundle.crt
 exclude=*beta*
 ```
+<img width="425" height="211" alt="image" src="https://github.com/user-attachments/assets/ef9dec3c-4029-4426-9b70-56bebd05ee0c" />
+
 Install Grafana:
 
 ```bash
 sudo dnf install -y grafana
 ```
+<img width="1361" height="768" alt="image" src="https://github.com/user-attachments/assets/d028c0c8-93e3-4312-82fe-a15a8a6a4d09" />
 
 Enable and start Grafana:
 
