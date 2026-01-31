@@ -47,6 +47,8 @@ sudo dnf -y update
 sudo dnf -y install vim wget curl tar
 ```
 
+<img width="727" height="254" alt="{DF506988-5043-44B4-B2B5-7EEB4DBB33E3}" src="https://github.com/user-attachments/assets/654cee00-ad43-4438-834e-92e2cee19f21" />
+
 Create the monitoring directory structure:
 
 ```bash
@@ -54,6 +56,8 @@ sudo mkdir -p /opt/monitoring
 sudo chown "USER" /opt/monitoring
 cd /opt/monitoring
 ```
+
+<img width="428" height="80" alt="{9EF0FD75-227A-4222-ABE2-ACEB5A8BA8E1}" src="https://github.com/user-attachments/assets/8f676a05-561b-478d-8ae4-467f047ceaf5" />
 
 ## 1.2 Install Prometheus
 
@@ -69,6 +73,7 @@ Create Prometheus directories with proper ownership:
 sudo mkdir -p /etc/prometheus /var/lib/prometheus
 sudo chown prometheus:prometheus /etc/prometheus /var/lib/prometheus
 ```
+<img width="658" height="42" alt="{6D534674-5740-447C-A436-D4061BAE63A5}" src="https://github.com/user-attachments/assets/8b97728f-a9a6-4d65-a410-cafffd214d89" />
 
 Download Prometheus v2.48.1 (or latest from ):
 
@@ -78,6 +83,8 @@ wget https://github.com/prometheus/prometheus/releases/download/v3.9.1/prometheu
 tar -xvzf prometheus-3.9.1.linux-amd64.tar.gz
 mv prometheus-3.9.1.linux-amd64 prometheus
 ```
+<img width="851" height="449" alt="{E202CCA2-DF7A-45CD-8C4B-972CA55C6C25}" src="https://github.com/user-attachments/assets/ad097cb6-3ff2-4c5d-a603-02e0ac23c7c1" />
+<img width="510" height="114" alt="{BDDAF6A8-BFE4-44FC-ACFF-0AC9CAAA9BFC}" src="https://github.com/user-attachments/assets/7e2f3995-e10d-4bb2-bc25-2c5623bb9921" />
 
 Copy Prometheus binaries to PATH:
 
@@ -86,6 +93,7 @@ sudo cp prometheus/prometheus /usr/local/bin/
 sudo cp prometheus/promtool /usr/local/bin/
 sudo chown prometheus:prometheus /usr/local/bin/prometheus /usr/local/bin/promtool
 ```
+<img width="719" height="95" alt="{F5E45515-4D68-4C75-A498-D599D1F68D4E}" src="https://github.com/user-attachments/assets/051280e3-905e-408c-85b9-e32e3cc806d8" />
 
 ## 1.3 Configure Prometheus
 
