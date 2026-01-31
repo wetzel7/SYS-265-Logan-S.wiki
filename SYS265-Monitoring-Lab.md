@@ -254,7 +254,7 @@ sudo vim /etc/yum.repos.d/grafana.repo
 ```
 
 Paste:
-
+```
 [grafana]
 name=grafana
 baseurl=https://rpm.grafana.com
@@ -265,7 +265,7 @@ gpgkey=https://rpm.grafana.com/gpg.key
 sslverify=1
 sslcacert=/etc/pki/tls/certs/ca-bundle.crt
 exclude=*beta*
-
+```
 Install Grafana:
 
 ```bash
