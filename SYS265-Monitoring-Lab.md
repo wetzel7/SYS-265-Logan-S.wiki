@@ -107,30 +107,34 @@ Paste the following configuration. This config defines scrape jobs for Prometheu
 
 ```yaml
 global:
-scrape_interval: 15s
-evaluation_interval: 15s
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
 scrape_configs:
-- job_name: 'prometheus'
-static_configs:
-- targets: ['10.0.5.11:9090']
-- job_name: 'linux_node_exporter'
-static_configs:
-- targets:
-- '10.0.5.11:9100'     # nmon01
-- '10.0.5.200:9100'    # web01
-- job_name: 'windows_exporter'
-static_configs:
-- targets:
-- '10.0.5.5:9182'      # ad01
-- '10.0.5.10:9182'     # mgmt01
-- '10.0.5.150:9182'    # wks01
-Validating Syntax:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['10.0.5.11:9090']
+  
+  - job_name: 'linux_node_exporter'
+    static_configs:
+      - targets:
+          - '10.0.5.11:9100'    # rmon01
+          - '10.0.5.200:9100'   # web01
+  
+  - job_name: 'windows_exporter'
+    static_configs:
+      - targets:
+          - '10.0.5.5:9182'     # ad01
+          - '10.0.5.10:9182'    # mgmt01
+          - '10.0.5.158:9182'   # wks01
 ```
+Validating Syntax:
 
 ```bash
 sudo chown prometheus:prometheus /etc/prometheus/prometheus.yml
 sudo /usr/local/bin/promtool check config /etc/prometheus/prometheus.yml
 ```
+<img width="672" height="76" alt="{711D2102-EB63-4E14-ADB1-C635B6A0C98B}" src="https://github.com/user-attachments/assets/6de8e776-6e91-4490-9fc3-ecec5f4cc6b6" />
 
 ## 1.4 Create Prometheus Systemd Service
 
