@@ -175,6 +175,7 @@ Verify Prometheus is running:
 ```bash
 curl http://localhost:9090/-/healthy
 ```
+<img width="834" height="362" alt="{634B2EE7-9091-403F-A690-F0CA165EC3AC}" src="https://github.com/user-attachments/assets/9d2cd2a3-3677-4323-9f1c-7c78aca8013a" />
 
 ## 1.5 Install Linux node_exporter on nmon01
 
@@ -193,6 +194,7 @@ tar -xf node_exporter-1.10.2.linux-amd64.tar.gz
  sudo mv node_exporter-1.10.2.linux-amd64/node_exporter /usr/local/bin/
  sudo chown node_exporter:node_exporter /usr/local/bin/node_exporter
 ```
+<img width="840" height="55" alt="{107FF808-94BE-48F3-B415-4F9A3731A788}" src="https://github.com/user-attachments/assets/49e67028-6fa4-4b54-95ae-8f3e79997fc3" />
 
 Create the systemd service:
 
@@ -214,6 +216,7 @@ ExecStart=/usr/local/bin/node_exporter
 [Install]
 WantedBy=multi-user.target
 ```
+<img width="838" height="220" alt="{338A1864-17C1-459E-82AB-0DD1C2950F89}" src="https://github.com/user-attachments/assets/c9bf8413-aba2-42de-afad-c3654e6f5875" />
 
 Enable and start node_exporter:
 
@@ -222,6 +225,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now node_exporter
 sudo systemctl status node_exporter
 ```
+<img width="841" height="245" alt="{908C4F12-A38C-4759-9773-1F448850D078}" src="https://github.com/user-attachments/assets/36ec5f6e-af77-44ab-898d-52fa88a78e58" />
 
 Configure firewall to allow node_exporter port 9100:
 
@@ -229,12 +233,14 @@ Configure firewall to allow node_exporter port 9100:
 sudo firewall-cmd --add-port=9100/tcp --permanent
 sudo firewall-cmd --reload
 ```
+<img width="545" height="78" alt="{D6ECF6C8-9020-4650-9F12-DF17869526F4}" src="https://github.com/user-attachments/assets/70977395-a276-42e9-8757-d6c576875481" />
 
 Test locally:
 
 ```bash
 curl http://localhost:9100/metrics | head -20
 ```
+<img width="849" height="372" alt="{8B0549FC-1A8F-4D90-89B2-41D47FFCD80E}" src="https://github.com/user-attachments/assets/9941d9e1-1116-4cd1-9e9b-17dc676ac3cc" />
 
 ## 1.6 Install Grafana on nmon01
 
