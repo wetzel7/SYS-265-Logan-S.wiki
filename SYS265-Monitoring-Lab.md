@@ -282,6 +282,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now grafana-server
 sudo systemctl status grafana-server
 ```
+<img width="1165" height="476" alt="image" src="https://github.com/user-attachments/assets/d99c9e3a-5052-4df4-b820-ab9a8de69d5f" />
 
 Configure firewall for Grafana (port 3000):
 
@@ -289,6 +290,7 @@ Configure firewall for Grafana (port 3000):
 sudo firewall-cmd --add-port=3000/tcp --permanent
 sudo firewall-cmd --reload
 ```
+<img width="998" height="56" alt="image" src="https://github.com/user-attachments/assets/cd09c3f5-e468-43e2-ae82-96ff9e2d5721" />
 
 Grafana is now accessible at http://10.0.5.11:3000 with default credentials:
 
@@ -303,6 +305,7 @@ Install Loki and Promtail packages:
 ```bash
 sudo dnf install -y loki promtail
 ```
+<img width="1165" height="339" alt="image" src="https://github.com/user-attachments/assets/6e1d4106-4c30-432d-8592-4fea4dc20af8" />
 
 Create necessary directories with proper ownership:
 
@@ -321,8 +324,10 @@ Paste the following minimal single-node configuration:
 
 ```yaml
 auth_enabled: false
+
 server:
 http_listen_port: 3100
+
 ingester:
 lifecycler:
 address: 127.0.0.1
@@ -336,9 +341,10 @@ max_chunk_age: 1h
 chunk_target_size: 1536000
 chunk_retain_period: 30s
 max_transfer_retries: 0
+
 schema_config:
 configs:
-- from: 2020-10-24
+ - from: 2020-10-24
 store: boltdb-shipper
 object_store: filesystem
 schema: v11
@@ -352,16 +358,19 @@ cache_location: /var/lib/loki/cache
 shared_store: filesystem
 filesystem:
 directory: /var/lib/loki/chunks
+
 compactor:
 working_directory: /var/lib/loki/compactor
 shared_store: filesystem
 compactor_ring:
 kvstore:
 store: inmemory
+
 limits_config:
 ingestion_rate_mb: 4
 ingestion_burst_size_mb: 6
 max_cache_freshness_per_query: 10m
+
 querier:
 query_ingesters_within: 2h
 ```
