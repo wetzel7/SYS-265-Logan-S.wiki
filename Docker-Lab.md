@@ -1,1 +1,45 @@
-### Containerization With Docker
+## Docker01 Configuration
+
+The new VM on your system will be CLI Ubuntu, so new commands will be required to do things we have done previously
+
+You will need to figure out how to:
+* use netplan to configure a static IP address using /etc/neplan/00-installer-config.yaml
+* update cloud.cfg to save the new hostname
+* update hostname, host file
+
+### Netplan:
+1. ubuntu uses a yaml config file for IP routing, so by navigating to /etc/netplan/
+2. when in the directory, run ls to view the name of the config file
+3. use sudo vim to edit the file with yaml formatting to add configuration for the interface your VM has
+```yaml
+network:
+    version: 2
+    renderer: networkd
+    ethernets:
+        ens18:
+          dhcp4: false
+          addresses:
+              - 10.0.5.12/24
+          nameservers:
+              search: [logan.local]
+              addresses: [10.0.5.5]
+          routes:
+              - to: default
+              - via: 10.0.5.2
+          
+```
+4. Using sudo netplan apply you can lock in your configuration
+
+### Hostname (cloud.cfg, hostname, host file)
+1. Navigate to /etc/cloud 
+2. Using sudo vim cloud.cfg edit the configuration file to preserve hostname
+3. cd .. and ls
+4. seeing the file hostname, sudo vim and change the one line in the file to docker01-logan
+5. do the same for the hosts file
+
+
+## Resources used:
+
+https://people.ubuntu.com/~slyon/netplan-docs/examples/#using-dhcp-and-static-addressing
+
+https://cloudinit.readthedocs.io/en/latest/reference/yaml_examples/update_hostname.html
