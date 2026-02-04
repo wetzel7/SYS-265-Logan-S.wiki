@@ -26,7 +26,6 @@ network:
           routes:
               - to: default
               - via: 10.0.5.2
-          
 ```
 4. Using sudo netplan apply you can lock in your configuration
 
