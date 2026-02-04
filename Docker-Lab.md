@@ -42,8 +42,88 @@ network:
 > same as rocky except different user groups, use ID on admin account to figure it out (sudo group 27)
 * Disable remote root SSH
 
+### Docker Install
+> Done from mgmt01 ssh into docker01
+
+#### Step 1 — Installing Docker
+
+Update existing packages:
+```bash
+sudo apt update
+```
+
+Install prerequisite packages:
+```bash
+sudo apt install apt-transport-https ca-certificates curl software-properties-common
+```
+
+Add Docker's official GPG key:
+```bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+```
+
+Add Docker repository to APT sources:
+```bash
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
+```
+
+Verify installation source:
+```bash
+apt-cache policy docker-ce
+```
+
+Install Docker:
+```bash
+sudo apt install docker-ce
+```
+
+Check Docker status:
+```bash
+sudo systemctl status docker
+```
+
+#### Step 2 — Executing Docker Without Sudo (Optional)
+
+Add your user to the docker group:
+```bash
+sudo usermod -aG docker ${USER}
+```
+
+Apply group membership (log out and back in, or run):
+```bash
+su - ${USER}
+```
+
+Verify group membership:
+```bash
+groups
+```
+
+#### Step 3 — Using the Docker Command
+
+Basic syntax:
+```bash
+docker [option] [command] [arguments]
+```
+
+View available subcommands:
+```bash
+docker
+```
+
+View command help:
+```bash
+docker docker-subcommand --help
+```
+
+View system information:
+```bash
+docker info
+```
 ## Resources used:
 
 https://people.ubuntu.com/~slyon/netplan-docs/examples/#using-dhcp-and-static-addressing
 
 https://cloudinit.readthedocs.io/en/latest/reference/yaml_examples/update_hostname.html
+
+https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
