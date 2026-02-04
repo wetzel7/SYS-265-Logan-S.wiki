@@ -36,6 +36,11 @@ network:
 4. seeing the file hostname, sudo vim and change the one line in the file to docker01-logan
 5. do the same for the hosts file
 
+### Misc Configuration Pre Lab stuff
+* DNS records
+* Named sudo user
+> same as rocky except different user groups, use ID on admin account to figure it out (sudo group 27)
+* Disable remote root SSH
 
 ## Resources used:
 
