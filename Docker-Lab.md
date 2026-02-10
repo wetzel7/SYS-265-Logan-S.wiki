@@ -135,8 +135,6 @@ nano docker-compose.yml
 
 Add the following content:
 ```yaml
-version: '3'
-
 services:
   db:
     image: mysql:5.7
@@ -154,7 +152,7 @@ services:
       - db
     image: wordpress:latest
     ports:
-      - "8000:80"
+      - "8080:80"
     restart: always
     environment:
       WORDPRESS_DB_HOST: db:3306
@@ -163,7 +161,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
 
 volumes:
-  db_data: {}
+  db_data:
 ```
 
 Save and exit (Ctrl+X, Y, Enter)
@@ -175,13 +173,13 @@ docker-compose up -d
 
 ### Allow Port Through Firewall
 ```bash
-sudo firewall-cmd --permanent --add-port=8000/tcp
+sudo firewall-cmd --permanent --add-port=8080/tcp
 sudo firewall-cmd --reload
 ```
 
 ### Access WordPress
 
-Open a browser and navigate to: `http://docker01-yourname:8000`
+Open a browser and navigate to: `http://docker01-yourname:8080`
 
 Complete the WordPress installation through the web interface.
 ## Resources used:
