@@ -98,7 +98,7 @@ Verify group membership:
 ```bash
 groups
 ```
-## Install Docker-Compose
+### Install Docker-Compose
 
 Complete Step 1 to install docker-compose.
 ```bash
@@ -111,7 +111,79 @@ sudo chmod +x /usr/local/bin/docker-compose
 # Verify installation
 docker-compose --version
 ```
+### Hello SYS-265
 
+The following command pulls down an Arch Linux based docker image, invokes it in a container, and runs `/bin/echo "HELLO SYS-265 SNOWY DAYS"` before deleting the container.
+```bash
+docker run --rm archlinux /bin/echo "HELLO SYS-265 SNOWY DAYS"
+```
+
+### Dockerized Wordpress
+
+In this example, we will use a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation including the operating system, software and database dependencies.
+
+### Create WordPress Directory
+```bash
+mkdir ~/wordpress
+cd ~/wordpress
+```
+
+### Create docker-compose.yml
+```bash
+nano docker-compose.yml
+```
+
+Add the following content:
+```yaml
+version: '3'
+
+services:
+  db:
+    image: mysql:5.7
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: somewordpress
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+
+  wordpress:
+    depends_on:
+      - db
+    image: wordpress:latest
+    ports:
+      - "8000:80"
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+
+volumes:
+  db_data:
+```
+
+Save and exit (Ctrl+X, Y, Enter)
+
+### Start WordPress Containers
+```bash
+docker-compose up -d
+```
+
+### Allow Port Through Firewall
+```bash
+sudo firewall-cmd --permanent --add-port=8000/tcp
+sudo firewall-cmd --reload
+```
+
+### Access WordPress
+
+Open a browser and navigate to: `http://docker01-yourname:8000`
+
+Complete the WordPress installation through the web interface.
 ## Resources used:
 
 https://people.ubuntu.com/~slyon/netplan-docs/examples/#using-dhcp-and-static-addressing
