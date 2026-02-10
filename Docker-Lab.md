@@ -192,4 +192,4 @@ https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-o
 
 ### Reflection 
 
-During this lab what I learned from the demonstration is that Docker is an incredibly powerful too to be able to spin up instances of servers/stacks in minutes or seconds. Using Docker we created a wordpress server in the time it took us to write the compose file and run the run command, which is really incredible as opposed to setting up a full stack for a server using multiple VMs or multiple daemons on one VM.
+During this lab what I learned from the demonstration is that Docker is an incredibly powerful tool to be able to spin up instances of servers/stacks in minutes or seconds. Using Docker we created a wordpress server in the time it took us to write the compose file and run the run command, which is really incredible as opposed to setting up a full stack for a server using multiple VMs or multiple daemons on one VM.
