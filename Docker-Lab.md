@@ -163,7 +163,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
 
 volumes:
-  db_data:
+  db_data: {}
 ```
 
 Save and exit (Ctrl+X, Y, Enter)
