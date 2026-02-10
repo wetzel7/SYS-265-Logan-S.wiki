@@ -182,10 +182,14 @@ sudo firewall-cmd --reload
 Open a browser and navigate to: `http://docker01-yourname:8080`
 
 Complete the WordPress installation through the web interface.
-## Resources used:
+### Resources used:
 
 https://people.ubuntu.com/~slyon/netplan-docs/examples/#using-dhcp-and-static-addressing
 
 https://cloudinit.readthedocs.io/en/latest/reference/yaml_examples/update_hostname.html
 
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
+
+### Reflection 
+
+During this lab what I learned from the demonstration is that Docker is an incredibly powerful too to be able to spin up instances of servers/stacks in minutes or seconds. Using Docker we created a wordpress server in the time it took us to write the compose file and run the run command, which is really incredible as opposed to setting up a full stack for a server using multiple VMs or multiple daemons on one VM.
