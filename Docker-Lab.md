@@ -98,28 +98,20 @@ Verify group membership:
 ```bash
 groups
 ```
+## Install Docker-Compose
 
-#### Step 3 — Using the Docker Command
-
-Basic syntax:
+Complete Step 1 to install docker-compose.
 ```bash
-docker [option] [command] [arguments]
+# Download docker-compose
+sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+
+# Make it executable
+sudo chmod +x /usr/local/bin/docker-compose
+
+# Verify installation
+docker-compose --version
 ```
 
-View available subcommands:
-```bash
-docker
-```
-
-View command help:
-```bash
-docker docker-subcommand --help
-```
-
-View system information:
-```bash
-docker info
-```
 ## Resources used:
 
 https://people.ubuntu.com/~slyon/netplan-docs/examples/#using-dhcp-and-static-addressing
