@@ -32,8 +32,6 @@ cd elk-stack
 sudo vi docker-compose.yml
 ```
 
-Press `i` to enter INSERT mode, paste the content below, press `Esc`, then type `:wq` and press `Enter` to save:
-
 ```yaml
 services:
   elasticsearch:
