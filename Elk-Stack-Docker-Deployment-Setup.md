@@ -199,8 +199,6 @@ elk-stack/
 
 ### Step 2: Create First Index Pattern
 
-**Option A: Using Sample Data (Recommended for Testing)**
-
 1. In Kibana click the menu in the top left
 2. Scroll down to Management → Stack Management
 3. Click **Index Management** to verify Elasticsearch is working (check hidden indices)
@@ -237,11 +235,25 @@ elk-stack/
 5. Resize panels by dragging the corners
 6. Click **"Save"** and name your dashboard
 
-### Step 6: Set Up Alerts (Optional)
+### Step 6: Setting Up Alerts 
 
 1. Click the menu → **Management** → **Stack Management**
 2. Under **Alerts and Insights**, click **Rules**
 3. Click **"Create rule"**
+> If you are met with Additional setup required:
+>
+> 1. Generate three keys using openssl rand -hex 32 three times
+>
+> 2. Update the docker compose file kibana section under environment to look like:
+> ```
+>     environment:
+>      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+>      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=your_first_32_char_key_here
+>      - XPACK_REPORTING_ENCRYPTIONKEY=your_second_32_char_key_here
+>      - XPACK_SECURITY_ENCRYPTIONKEY=your_third_32_char_key_here
+> ```
+> 
+> 3. Restart kibana using sudo docker-compose restart kibana
 4. Choose a rule type (e.g., "Elasticsearch query")
 5. Configure your alert conditions
 6. Set up actions (email, Slack, webhook, etc.)
