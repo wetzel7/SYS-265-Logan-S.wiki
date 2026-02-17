@@ -61,7 +61,7 @@ services:
       - "5044:5044"
       - "9600:9600"
     environment:
-      - LS_JAVA_OPTS=-Xmx128m -Xms128m
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
     networks:
       - elk
     depends_on:
