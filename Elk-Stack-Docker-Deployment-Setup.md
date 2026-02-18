@@ -3,7 +3,7 @@
 
 ---
 
-
+### [Link to Config Files](https://github.com/wetzel7/SYS-265-Logan-S/tree/main/elk-stack)
 
 ## Part 1: ELK Stack Installation
 
