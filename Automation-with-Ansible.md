@@ -552,7 +552,7 @@ host_key_checking = false
     install_utilities: false
     firewalld_enable: true
   roles:
-    - semuadmin.webmin
+    - Avery-Luther.rockywebmin
   tasks:
     - name: add firewall rule
       firewalld:
