@@ -126,3 +126,52 @@ ansible [core 2.16.x]
 <img width="777" height="162" alt="image" src="https://github.com/user-attachments/assets/94e25787-ff43-45f4-8602-048bcf81a0c1" />
 
 ---
+## Sudoers Configuration
+
+Create `/etc/sudoers.d/sys265` on **all Linux systems** to allow `deployer` passwordless sudo elevation.
+
+```bash
+sudo nano /etc/sudoers.d/sys265
+```
+
+File contents:
+
+```
+deployer    ALL=(ALL)    NOPASSWD: ALL
+```
+
+>  It's safer to create a file in `/etc/sudoers.d/` than to modify `/etc/sudoers` directly as it is easier to script
+
+---
+
+## SSH Key Setup — Deliverable 4
+
+Goal: Enable passwordless SSH with RSA key authentication from `deployer@controller` to `deployer@ansible1` and `deployer@ansible2`.
+
+### Generate RSA Keypair (as deployer on controller)
+
+```bash
+ssh-keygen -t rsa -C "sys265"
+```
+
+> Use a passphrase to protect the private key.
+
+### Copy Public Key to Managed Hosts
+
+```bash
+ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible01-logan
+ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible02-logan
+```
+
+### Load Key into ssh-agent (to avoid repeated passphrase prompts)
+
+```bash
+eval $(ssh-agent)
+ssh-add -t 14400
+```
+
+> `ssh-add -t 14400` caches the decrypted key for **4 hours** (14400 seconds), so you only need to enter your passphrase once per session.
+
+**Deliverable 4:** Screenshot showing passwordless SSH login and passwordless `sudo -i` elevation to root on both `ansible1` and `ansible2`.
+
+<img width="722" height="446" alt="image" src="https://github.com/user-attachments/assets/1b4c7d43-3189-4962-b55b-34485178d706" />
