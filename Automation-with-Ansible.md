@@ -186,8 +186,8 @@ ssh-add -t 14400
 
 
 ```bash
-mkdir -p .ansible/roles
-cd .ansible
+mkdir -p ansible/roles
+cd ansible
 ```
 
 
