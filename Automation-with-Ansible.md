@@ -175,3 +175,4 @@ ssh-add -t 14400
 **Deliverable 4:** Screenshot showing passwordless SSH login and passwordless `sudo -i` elevation to root on both `ansible1` and `ansible2`.
 
 <img width="722" height="446" alt="image" src="https://github.com/user-attachments/assets/1b4c7d43-3189-4962-b55b-34485178d706" />
+
