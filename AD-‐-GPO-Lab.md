@@ -16,4 +16,12 @@ Remove-ADOrganizationalUnit -Identity "OU=OU_name,DC=domain,DC=domain(local)" -R
 
 Using this information, I made a powershell script to do all of these actions in the form of a menu linked [here](https://github.com/wetzel7/utilityScripts/blob/main/powershell/ouFunctions.ps1)
 
-### 
+## Part 2 - Creating a share to deploy software
+
+Install a feature on mgmt01 in order to be able to create a share 
+
+* Server Manager > All servers > Right Click MGMT > Add Roles and Features
+
+<img width="335" height="242" alt="{4C59F6D5-26FD-477F-AD66-2F746F14F7F6}" src="https://github.com/user-attachments/assets/96cd9b66-5117-4137-ad2a-c22618380e5d" />
+
+Select the above roles, finish installation, and now this allows for mgmt01 to be used as a share location
