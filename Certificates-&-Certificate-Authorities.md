@@ -38,4 +38,44 @@ Additionally, as we discussed in class in this and previous exercises, this exer
 * Select Root CA
 <img width="453" height="52" alt="{8D8DD56F-A4D0-47EA-A197-D9F7140FBA4C}" src="https://github.com/user-attachments/assets/e93a0a1c-142c-4214-af60-8475cc442ea0" />
 
-Since it is the first CA. Create a new private key; SHA512 at 4096-bit key length is fairly strong. Specify a Common Name which identifies you. Specify 7 years for the validity period (lucky number and all). 
+* Since it is the first CA. Create a new private key
+<img width="482" height="63" alt="image" src="https://github.com/user-attachments/assets/ddc35217-9399-4340-b11e-6f1d1019e45b" />
+
+* SHA512 at 4096-bit key length is fairly strong
+<img width="537" height="188" alt="image" src="https://github.com/user-attachments/assets/a1a1e6cd-eb4e-4462-954f-fa06687b736b" />
+
+
+* Specify a Common Name which identifies you
+<img width="541" height="285" alt="image" src="https://github.com/user-attachments/assets/1445c714-2cb5-4e37-bc62-119cc29f6c8e" />
+
+* Specify 7 years for the validity period (lucky number and all)
+<img width="507" height="164" alt="image" src="https://github.com/user-attachments/assets/06ac8403-8aa1-44cd-91e0-f36da313d189" />
+
+* Review and click configure
+<img width="461" height="318" alt="image" src="https://github.com/user-attachments/assets/9cb4b408-8a3b-44c8-84ac-33cbf6f25611" />
+
+
+***
+
+As you have done previously a few times, with the new service and its configuration is on ad01, now add the appropriate feature on mgmt01. 
+
+* server manager > all servers > mgmt01 > add roles and features > features > remote server admin tool > role admin tools > active directory certificate services tools
+<img width="311" height="133" alt="image" src="https://github.com/user-attachments/assets/a7f77e83-a378-4404-87c9-a61549d15d99" />
+
+Using the new feature on mgmt01, export the cert to a file and put it in a share
+
+* ado1 > certification authority > logan-AD01-LOGAN-CA > properties > certificate #0 > details > copy to file > DER encoded binary > name: logan-AD01-LOGAN-CA
+* new share for certs: File and Storage Services > Shares > start the New Share Wizard > SMB Share - Quick > Enter Name ("Certs")
+* move cert from Windows/system32 to \ad01\certs
+<img width="663" height="116" alt="image" src="https://github.com/user-attachments/assets/300d8092-f4a2-4c98-a419-c2ed95c6d48f" />
+
+Deliverable 1. Screenshot of Root CA’s certificate.
+<img width="964" height="503" alt="image" src="https://github.com/user-attachments/assets/8b945866-77e6-458b-8e9f-f7604ef3f69a" />
+
+***
+
+### Installing a Sub-ordinate CA
+
+On mgmt01, you are going to create a Subordinate CA (Sub-CA), which is lower in hierarchy than the Root CA. You’ll use the Sub-CA to actually issue certs; Root CAs are used to create Sub-CAs. The process starts off similarly by adding the AD CS role, selecting the CA & CA Web Enrollment services, and leaving the IIS role configs as default. Once the installation is complete, continue to Configure AD CS. 
+
+This should also look familiar using the -adm account, selecting both the CA and CA Web Enrollment Role Services. Select Enterprise CA setup type, and here select Subordinate CA since it is not the first CA. Create a new private key w/ same crypto specs. There’s a new Cert Request window, since this is a Sub-CA, it is going to create a Cert Request to the Root CA which is the Sub-CA’s parent CA (here’s that “Web of Trust” being built).
